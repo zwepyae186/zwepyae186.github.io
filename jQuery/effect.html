@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt ad earum eius officiis vel repudiandae, minima provident eum iusto doloribus architecto voluptatem dolorum nesciunt quas atque eaque minus distinctio ullam magni saepe esse? Accusamus modi qui placeat voluptatum ea culpa libero quis, quo illum totam impedit ad dolores recusandae quae vel quia aliquid ipsa? Quibusdam consequuntur et itaque quis. Odio dolor earum quia nisi amet, molestias consequuntur architecto soluta voluptatem quaerat obcaecati? Reiciendis quae nemo aliquid odit cupiditate corporis tenetur, nesciunt, accusamus voluptas iure quod amet saepe optio eligendi quos qui voluptatem. Aperiam, doloremque? Ullam eos iusto ad labore provident!</p>
+    <button id="hide">Hide</button>
+    <button id="show">Show</button>
+    <button id="toggle">Toggle</button>
+    <button id="fade-out">Fade-out</button>
+    <button id="fade-in">Fade-in</button>
+    <button id="fade-toggle">Fade-toggle</button>
+    <button id="fade-to">Fade to</button>
+
+    <script src="jquery-4.1.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('#hide').click(function(){
+                $('p').hide(2000); //hide(speed, call back)
+            })
+
+            $('#show').click(function(){
+                $('p').show('slow');
+            })
+
+            $('#toggle').click(function(){
+                $('p').toggle(1000);
+            })
+
+            $('#fade-out').click(function(){
+                $('p').fadeOut(3000);
+            })
+
+            $('#fade-in').click(function(){
+                $('p').fadeIn(3000);
+            })
+
+            $('#fade-toggle').click(function(){
+                $('p').fadeToggle(3000);
+            })
+
+            $('#fade-to').click(function(){
+                $('p').fadeTo(2000, 0.1);
+            })
+
+        })
+    </script>
+</body>
+</html>
