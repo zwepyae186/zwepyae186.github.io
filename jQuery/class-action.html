@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .trip{
+            color: white;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <p class="title">I want yo go to Kalaw</p>
+    <button id="add-class">Add class</button>
+    <button id="remove-class">Remove Class</button>
+    <button id="toggle-class">Toggle class</button>
+
+    <script src="jquery-4.1.0.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            $('#add-class').click(function(){
+                $('p').addClass('trip');
+            })
+
+            $('#remove-class').click(function(){
+                $('p').removeClass('trip');
+            })
+
+            $('#toggle-class').click(function(){
+                $('p').toggleClass('trip');
+            })
+        })
+    </script>
+</body>
+</html>
