@@ -29,6 +29,24 @@
         <button id="add">Add student</button>
     </div>
 
+    <h3>Students Lists</h3>
+    <table border="1" cellspacing="0" cellpadding="25">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+
+    </table>
+
     <script src="jquery-4.1.0.min.js"></script>
     <script>
         $(document).ready(function(){
@@ -74,7 +92,69 @@
 
                 localStorage.setItem('MyStudents', studentString);
 
-                
+                getData();
+            })
+            getData();
+
+            function getData() {
+                let studentData = localStorage.getItem('MyStudents');
+                if(studentData) {
+                    let studentArray = JSON.parse(studentData);
+                    console.log(studentArray);
+
+                    let j = 1;
+                    let data = '';
+                    $.each(studentArray, function(i, v) {
+                        console.log(i);
+                        console.log(v);
+                        console.log(v.name);
+
+                        let name = v.name;
+                        let email = v.email;
+                        let phone = v.phone;
+                        let year = v.year;
+
+                        console.log(name, email, phone, year);
+
+                        data += `<tr>
+                                <td>${j++}</td>
+                                <td>${name}</td>
+                                <td>${email}</td>
+                                <td>${phone}</td>
+                                <td>${year}</td>
+                                <td>
+                                    <button class="delete" data-index="${i}">Delete</button>
+                                    <button class="edit" data-index="${i}"">Edit</button>
+                                 </td>
+                                 
+                                </tr>`; 
+                        
+                        })
+                        console.log(data);
+                        $('#tbody').html(data)
+                    
+                }
+            }
+
+            $('#tbody').on('click','.delete', function(){
+                let index = $(this).data('index');
+
+                let studentData = localStorage.getItem('MyStudents');
+                if(studentData) {
+                    let ans = confirm("are you sure to delete.")
+                    console.log(ans);
+                    if (ans) {
+                        let studentArray = JSON.parse(studentData);
+
+                        studentArray.splice(index,1);
+
+                        let studentString = JSON.stringify(studentArray);
+                        localStorage.setItem('MyStudents', studentString);
+
+                        getData();
+                    }
+                    
+                }
             })
         })
     </script>
