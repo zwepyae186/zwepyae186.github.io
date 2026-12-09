@@ -29,6 +29,30 @@
         <button id="add">Add student</button>
     </div>
 
+    <div id="upd-student">
+        <h3>Update student</h3>
+        <input type="hidden" name="" id="upd-index">
+        <label for="name">Name</label>
+        <input type="text" name="" id="upd-name">
+        <br><br>
+        <label for="email">Email</label>
+        <input type="email" name="" id="upd-email">
+        <br><br>
+        <label for="phone">Phone</label>
+        <input type="text" name="" id="upd-phone">
+        <br><br>
+        <label for="year">Year</label>
+        <select name="" id="upd-year">
+            <option value="">Choose your year</option>
+            <option value="first">First Year</option>
+            <option value="second">Second Year</option>
+            <option value="third">Third Year</option>
+        </select>
+        <br><br>
+        <button id="upd">Update student</button>
+    </div>
+
+
     <h3>Students Lists</h3>
     <table border="1" cellspacing="0" cellpadding="25">
         <thead>
@@ -50,6 +74,9 @@
     <script src="jquery-4.1.0.min.js"></script>
     <script>
         $(document).ready(function(){
+
+            $('#upd-student').hide();
+
             $('#add').click(function(){
                 let name = $('#name').val();
                 let email = $('#email').val();
@@ -124,7 +151,7 @@
                                 <td>${year}</td>
                                 <td>
                                     <button class="delete" data-index="${i}">Delete</button>
-                                    <button class="edit" data-index="${i}"">Edit</button>
+                                    <button class="edit" data-index="${i}" data-name="${name}" data-email="${email}" data-phone="${phone}" data-year="${year}">Edit</button>
                                  </td>
                                  
                                 </tr>`; 
@@ -155,6 +182,56 @@
                     }
                     
                 }
+            })
+
+            $('#tbody').on('click','.edit', function(){
+
+                $('#add-student').hide();
+                $('#upd-student').show();
+
+                let updIndex = $(this).data('index');
+                let updName = $(this).data('name');
+                let updEmail = $(this).data('email');
+                let updPhone = $(this).data('phone');
+                let updYear = $(this).data('year');
+
+                console.log(updIndex, updName, updEmail, updPhone, updYear);
+                $('#upd-index').val(updIndex);
+                $('#upd-name').val(updName);
+                $('#upd-email').val(updEmail);
+                $('#upd-phone').val(updPhone);
+                $('#upd-year').val(updYear);
+                
+            })
+            $('#upd').click(function(){
+
+                let index = $('#upd-index').val();
+                let name = $('#upd-name').val();
+                let email = $('#upd-email').val();
+                let phone = $('#upd-phone').val();
+                let year = $('#upd-year').val();
+
+                console.log(index, name, email, phone, year);
+
+                let studentData = localStorage.getItem('MyStudents');
+                if(studentData) {
+                    let studentArray = JSON.parse(studentData);
+
+                    console.log(studentArray[index].name);
+
+                    studentArray[index].name = name;
+                    studentArray[index].email = email;
+                    studentArray[index].phone = phone;
+                    studentArray[index].year = year;
+
+                    let studentString = JSON.stringify(studentArray);
+                    localStorage.setItem('MyStudents', studentString);
+                    $('#add-student').show();
+                    $('#upd-student').hide();
+                    getData();
+                    
+                }
+                
             })
         })
     </script>
